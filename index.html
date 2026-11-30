@@ -6,11 +6,12 @@
 <title>WM-TRUST: Beyond Perceptual Fidelity</title>
 <meta name="description" content="WM-TRUST audits world models on eight dimensions of trustworthiness across surgery, driving, robotics and simulated environments.">
 
-<!-- Social preview. EDIT: replace the image path with its full URL once the page has an address. -->
+<!-- Social preview. Link previews need full URLs; change these if the page moves. -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="WM-TRUST: Beyond Perceptual Fidelity">
 <meta property="og:description" content="An audit of world model trustworthiness across eight dimensions, four domains, and video-generative and causal world models.">
-<meta property="og:image" content="assets/social-preview.jpg">
+<meta property="og:url" content="https://sudeonder.github.io/wm-trust/">
+<meta property="og:image" content="https://sudeonder.github.io/wm-trust/assets/social-preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23D068A4'/%3E%3Cpath d='M7 10l3.6 12 3.9-9 3.9 9L22 10' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -118,9 +119,21 @@ h2, h3 { font-family: var(--serif); color: var(--plum); }
   font-size: clamp(1.3rem, 2.9vw, 1.85rem); line-height: 1.28; font-weight: 600; color: var(--plum);
 }
 .hero .lede { max-width: 37rem; margin: 1.2rem auto 0; font-size: 1.12rem; color: var(--muted); }
-.authors { margin: 1.9rem 0 0; font-size: 1.12rem; }
-.affil { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.98rem; }
-.placeholder { border-bottom: 1px dashed var(--muted); color: var(--muted); }
+/* The page's fonts have no ğ or ş, so the names are set in the system font: one typeface for every letter. */
+.authors {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.15rem 1.6rem;
+  max-width: 44rem; margin: 1.9rem auto 0; padding: 0; list-style: none;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 1.08rem;
+}
+.authors li { white-space: nowrap; }
+.authors sup, .affil sup, .equal sup { font-size: 0.68em; line-height: 0; color: var(--muted); }
+.authors sup { margin-left: 0.1em; }
+.affil {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.1rem 1.3rem;
+  max-width: 46rem; margin: 0.75rem auto 0; padding: 0; list-style: none; color: var(--muted); font-size: 0.95rem;
+}
+.affil sup, .equal sup { margin-right: 0.15em; }
+.equal { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.88rem; }
 
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 1.7rem 0 0; padding: 0; list-style: none; }
 .btn {
@@ -134,6 +147,8 @@ h2, h3 { font-family: var(--serif); color: var(--plum); }
 .btn.main { color: #fff; background: var(--plum); border-color: var(--plum); }
 .btn.main:hover { color: #fff; background: #3D2253; border-color: #3D2253; }
 .btn svg { width: 1.05em; height: 1.05em; flex: none; }
+.btn small { font-size: 0.84em; font-weight: 400; }
+.btn.soon, .btn.soon:hover { color: var(--muted); background: transparent; border-color: #CFC3DC; border-style: dashed; cursor: default; }
 
 /* ---------- Key numbers ---------- */
 .numbers {
@@ -267,6 +282,7 @@ table.results { font-size: 0.98rem; font-variant-numeric: tabular-nums lining-nu
 
 footer { padding: 2rem 0 3.5rem; border-top: 1px solid var(--rule); font-size: 0.93rem; color: var(--muted); }
 footer p { margin: 0; }
+footer p + p { margin-top: 0.6rem; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 860px) {
@@ -319,15 +335,30 @@ footer p { margin: 0; }
     <h1><span class="name">WM-TRUST</span><span class="visually-hidden">: </span><span class="title">Beyond Perceptual Fidelity, Auditing World Model Trustworthiness and Causal Consistency</span></h1>
     <p class="lede">An audit of world model trustworthiness across eight dimensions, four domains, and video-generative and causal world models.</p>
 
-    <!-- EDIT: replace with the author list (link each name) and affiliations. -->
-    <p class="authors"><span class="placeholder">Author One, Author Two, Author Three</span></p>
-    <p class="affil"><span class="placeholder">Affiliations</span></p>
+    <ul class="authors" aria-label="Authors">
+      <li>Tarık Buğra Akbaş<sup>1,*</sup></li>
+      <li>Sude Önder<sup>2,*</sup></li>
+      <li>Omer Burak Cinar<sup>3,*</sup></li>
+      <li>Yağmur Türkmen<sup>1,*</sup></li>
+      <li>Sinan Kalkan<sup>1</sup></li>
+      <li>Jiaee Cheong<sup>4,5,6</sup></li>
+    </ul>
+    <ul class="affil" aria-label="Affiliations">
+      <li><sup>1</sup>Middle East Technical University</li>
+      <li><sup>2</sup>Bilkent University</li>
+      <li><sup>3</sup>Texas A&amp;M University – College Station</li>
+      <li><sup>4</sup>Massachusetts Institute of Technology</li>
+      <li><sup>5</sup>Harvard University</li>
+      <li><sup>6</sup>University of Cambridge</li>
+    </ul>
+    <p class="equal"><sup>*</sup>Equal contribution</p>
 
-    <!-- EDIT: point each button at its real target, and remove any you are not ready to link. -->
+    <!-- EDIT: when the arXiv number is known, make the Paper button a link:
+         <a class="btn main" href="https://arxiv.org/abs/XXXX.XXXXX">(icon)Paper</a>
+         and do the same for Code once the repository is public. -->
     <ul class="links">
-      <li><a class="btn main" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.25L12.5 5v9.25H4z"/><path d="M9.25 1.75V5h3.25M6 8.25h4.5M6 10.75h4.5"/></svg>Paper</a></li>
-      <li><a class="btn" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M8 2 2 5l6 3 6-3z"/><path d="m2 8 6 3 6-3M2 11l6 3 6-3"/></svg>Supplementary</a></li>
-      <li><a class="btn" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>Code</a></li>
+      <li><span class="btn soon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.25L12.5 5v9.25H4z"/><path d="M9.25 1.75V5h3.25M6 8.25h4.5M6 10.75h4.5"/></svg>Paper <small>arXiv soon</small></span></li>
+      <li><span class="btn soon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>Code <small>soon</small></span></li>
       <li><a class="btn" href="#citation"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 9.2C3 6.4 4.5 4.3 6.9 3.5l.5 1.1C6 5.3 5.3 6.3 5.2 7.3H7V12H3zm6 0c0-2.8 1.5-4.9 3.9-5.7l.5 1.1c-1.4.7-2.1 1.7-2.2 2.7H13V12H9z"/></svg>BibTeX</a></li>
     </ul>
   </div>
@@ -487,7 +518,7 @@ footer p { margin: 0; }
   <div class="wrap">
     <div class="col">
       <h2 class="sec" id="h-results">Results</h2>
-      <p>The main numbers for each dimension. The paper and supplementary material give the full tables, intervals and controls.</p>
+      <p>The main numbers for each dimension. The paper and its appendix give the full tables, intervals and controls.</p>
     </div>
     <div class="table-wrap">
 <table class="results">
@@ -584,12 +615,14 @@ footer p { margin: 0; }
     <h2 class="sec" id="h-citation">Citation</h2>
     <div class="cite">
       <button class="copy" type="button" data-target="bibtex">Copy</button>
-      <!-- EDIT: fill in the authors and the arXiv identifier once the preprint is public. -->
-<pre id="bibtex">@article{wmtrust,
+      <!-- EDIT: add the arXiv number to the journal line once it is assigned, e.g. arXiv preprint arXiv:XXXX.XXXXX -->
+<pre id="bibtex">@article{akbas2026wmtrust,
   title   = {{WM-TRUST}: Beyond Perceptual Fidelity, Auditing World Model
              Trustworthiness and Causal Consistency},
-  author  = {Author list},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  author  = {Akba{\c{s}}, Tar{\i}k Bu{\u{g}}ra and {\"O}nder, Sude and
+             Cinar, Omer Burak and T{\"u}rkmen, Ya{\u{g}}mur and
+             Kalkan, Sinan and Cheong, Jiaee},
+  journal = {arXiv preprint},
   year    = {2026}
 }</pre>
     </div>
@@ -600,6 +633,7 @@ footer p { margin: 0; }
 
 <footer>
   <div class="wrap">
+    <p>We gratefully acknowledge the computational resources provided by METU-ROMER, Center for Robotics and Artificial Intelligence, METU ImageLab as well as TUBITAK ULAKBIM Truba.</p>
     <p>Frames in the figures come from SAR-RARP50, nuScenes, the Waymo Open Dataset, BDD100K, EWMBench, AI2-THOR and our GridWorld environment, and are shown for research purposes under their respective licences.</p>
   </div>
 </footer>

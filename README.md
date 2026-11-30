@@ -6,12 +6,15 @@ To preview locally: `python3 -m http.server` in this folder, then open http://lo
 
 ## Before you share the link
 
-Search `index.html` for `EDIT:`. There are four places:
+Search `index.html` for `EDIT:`. Two places are still open, both waiting for the arXiv number:
 
-- **Social preview.** Set `og:image` to the full URL, e.g. `https://<user>.github.io/wm-trust/assets/social-preview.jpg`. Link previews on Slack and X need an absolute URL.
-- **Authors.** Add the author list with links, and the affiliations.
-- **Buttons.** Point Paper, Supplementary and Code at their real targets. Remove any button you are not ready to link.
-- **BibTeX.** Fill in the authors and the arXiv identifier.
+- **Buttons.** Paper and Code are shown as "soon" and are not links. When the arXiv number is known, make Paper a link to `https://arxiv.org/abs/<number>`; do the same for Code once its repository is public.
+- **BibTeX.** Add the arXiv number to the `journal` line.
+
+Already filled in:
+
+- **Authors and affiliations**, as on the preprint's title page. The names are set in the system font, because the page's own fonts have no ğ or ş. Each name can be wrapped in a link to the author's page.
+- **Social preview.** `og:url` and `og:image` point at `https://sudeonder.github.io/wm-trust/`. Change both if the page moves, since link previews need full URLs.
 
 Also before sharing:
 
