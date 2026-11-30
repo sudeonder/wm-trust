@@ -134,6 +134,8 @@ h2, h3 { font-family: var(--serif); color: var(--plum); }
 }
 .affil sup, .equal sup { margin-right: 0.15em; }
 .equal { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.88rem; }
+.equal span { white-space: nowrap; }
+.equal span + span { margin-left: 1.1rem; }
 
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 1.7rem 0 0; padding: 0; list-style: none; }
 .btn {
@@ -345,8 +347,8 @@ footer p + p { margin-top: 0.6rem; }
       <li>Sude Önder<sup>2,*</sup></li>
       <li>Omer Burak Cinar<sup>3,*</sup></li>
       <li>Yağmur Türkmen<sup>1,*</sup></li>
-      <li>Sinan Kalkan<sup>1</sup></li>
-      <li>Jiaee Cheong<sup>4,5,6</sup></li>
+      <li>Sinan Kalkan<sup>1,†</sup></li>
+      <li>Jiaee Cheong<sup>4,5,6,†</sup></li>
     </ul>
     <ul class="affil" aria-label="Affiliations">
       <li><sup>1</sup>Middle East Technical University</li>
@@ -356,7 +358,7 @@ footer p + p { margin-top: 0.6rem; }
       <li><sup>5</sup>Harvard University</li>
       <li><sup>6</sup>University of Cambridge</li>
     </ul>
-    <p class="equal"><sup>*</sup>Equal contribution</p>
+    <p class="equal"><span><sup>*</sup>Equal contribution</span> <span><sup>†</sup>Equal senior contribution</span></p>
 
     <!-- EDIT: when the arXiv number is known, make the Paper button a link:
          <a class="btn main" href="https://arxiv.org/abs/XXXX.XXXXX">(icon)Paper</a>
