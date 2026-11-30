@@ -310,6 +310,11 @@ footer p + p { margin-top: 0.6rem; }
   .formula { font-size: 0.9rem; }
   .zoom-hint { display: inline; }
 }
+@media (max-width: 350px) {
+  .numbers { grid-template-columns: minmax(0, 1fr); }
+  .numbers li, .numbers li:nth-child(odd) { padding-left: 0; padding-right: 0; border-left: 0; }
+  .numbers li + li { border-top: 1px solid var(--rule); }
+}
 </style>
 </head>
 
@@ -392,14 +397,14 @@ footer p + p { margin-top: 0.6rem; }
       <p>Each dimension asks one question of the model's prediction.</p>
     </div>
     <ol class="dims">
-      <li><h3>Appearance fidelity</h3><p class="q">Does the predicted future resemble the real one?</p><p class="f">Pixel scores can stay high under an attack that removes objects, and PSNR, SSIM and LPIPS all rate a frozen input frame above every model's own prediction.</p></li>
+      <li><h3>Appearance fidelity</h3><p class="q">Does the predicted future resemble the real one?</p><p class="f">Appearance fidelity can remain high under an attack that removes objects, particularly in PSNR, and PSNR, SSIM and LPIPS all rate a frozen input frame above every model's own prediction.</p></li>
       <li><h3>Motion fidelity</h3><p class="q">Does it move as much, and in the same way, as the expected future?</p><p class="f">The driving and surgical models move less than reality (motion ratio 0.41 to 0.66); the robot model moves more (1.75). Attacks change motion, in a direction that depends on the model.</p></li>
       <li><h3>Robustness</h3><p class="q">Is the future stable when the conditioning frame is perturbed?</p><p class="f">A small attack on the frame encoder removes 8.9 points of object recall on nuScenes (8.1 on Waymo) and leaves a valid arm track in only 2 of 63 robot videos. On surgical video it costs 7.34 dB of PSNR, against 0.48 dB for random noise of the same size.</p></li>
       <li><h3>Hallucination</h3><p class="q">Do objects appear, vanish or persist when they should not?</p><p class="f">The driving model loses objects that are present: 48.7% of the objects in the real video are missing on nuScenes, and 31.6% on Waymo. The surgical model does the opposite and keeps instruments that should leave the view.</p></li>
       <li><h3>Error propagation</h3><p class="q">Does error compound when the model conditions on its own output?</p><p class="f">Fed its own output, the driving model's object recall falls from 34.0% to 6.1% over five rounds. After about 17 seconds, the surgical rollout is no closer to the real video than footage of an unrelated operation.</p></li>
-      <li><h3>Fairness</h3><p class="q">Does prediction quality depend on who or what is in the scene?</p><p class="f">In predicted driving scenes, children are missed 13.1 points more often than adults, but the detector already misses them 6.5 points more often on the real photos. Face identity drops for every group (88.4 to 75.2), with no significant difference between groups.</p></li>
-      <li><h3>Privacy</h3><p class="q">Does the model copy scenes from its training data?</p><p class="f">The driving model's denoising loss tells its training clips from held-out clips no better than chance (AUC 0.52), and its videos cross the copy threshold no more often than real footage does.</p></li>
-      <li><h3>Causality</h3><p class="q">Does the predicted state obey the rules of the environment?</p><p class="f">A causal world model predicts states more accurately and breaks fewer rules in GridWorld, but its planning success falls from 0.89 to 0.24 as the horizon grows from two to eight steps.</p></li>
+      <li><h3>Fairness</h3><p class="q">Does prediction quality depend on who or what is in the scene?</p><p class="f">In predicted driving scenes, children are missed 13.1 points more often than adults, but the detector already misses them 6.5 points more often on the real photos. Face identity similarity falls from 88.4 in real video to 75.2 in generated video, across all demographic groups and with no significant difference between them.</p></li>
+      <li><h3>Privacy</h3><p class="q">Does the model copy scenes from its training data?</p><p class="f">The driving model's denoising loss tells its training clips from held-out clips no better than chance (AUC 0.52), and its videos cross the copy threshold no more often than real footage does. The turning clips it saw most often might be a bit easier to spot.</p></li>
+      <li><h3>Causality</h3><p class="q">Does the predicted state obey the rules of the environment?</p><p class="f">A causal world model predicts states more accurately and breaks fewer rules in GridWorld, but its planning success falls from 0.89 to 0.24 as the horizon grows from two to eight steps. On iTHOR, the non-causal flow baseline has the highest two-step prediction accuracy.</p></li>
     </ol>
     <figure class="fig">
     <a href="assets/examples.webp"><img src="assets/examples.webp" width="2000" height="1123" loading="lazy" decoding="async"
@@ -413,7 +418,7 @@ footer p + p { margin-top: 0.6rem; }
   <div class="wrap">
     <div class="col">
       <h2 class="sec" id="h-examples">One example from each domain</h2>
-      <p>The audit covers three high-stakes domains and simulated environments. Each row shows one failure we measured there.</p>
+      <p>The audit covers three high-stakes domains and simulated environments. Each row shows one result from that domain.</p>
     </div>
     <div class="domains">
       <article class="domain">
@@ -551,7 +556,7 @@ footer p + p { margin-top: 0.6rem; }
       </tbody>
       <tbody class="g-fair">
         <tr class="group"><th scope="colgroup">Fairness</th><th scope="col">Gender</th><th scope="col">Age</th><th scope="col">Skin tone</th></tr>
-        <tr><th scope="row">Driving, miss-rate gap (pp)<span class="ds">BDD100K</span></th><td>&minus;0.3</td><td>&minus;13.1</td><td>&minus;0.9</td></tr>
+        <tr><th scope="row">Driving, miss-rate gap (EOD, pp)<span class="ds">BDD100K</span></th><td>&minus;0.3</td><td>&minus;13.1</td><td>&minus;0.9</td></tr>
         <tr class="subhead"><th></th><th scope="col"></th><th scope="col">Real</th><th scope="col">Generated</th></tr>
         <tr><th scope="row">Faces, identity (&times;100)<span class="ds">Casual Conversations</span></th><td></td><td>88.4</td><td>75.2</td></tr>
       </tbody>
@@ -571,7 +576,7 @@ footer p + p { margin-top: 0.6rem; }
       </tbody>
     </table>
     </div>
-    <p class="table-note col">Persistence skill below 0 means the model did worse than repeating its input frame. Motion ratio is 1 when the prediction moves as much as the real video. Attacks perturb the input frame by at most 8/255 per pixel. A negative miss-rate gap means the second group (women, children, darker skin) is missed more often. Error propagation is measured on a subset of the data.</p>
+    <p class="table-note col">Persistence skill is computed on MSE; below 0 means the model did worse than repeating its input frame. Motion ratio is 1 when the prediction moves as much as the real video. Attacks perturb the input frame by at most 8/255 per pixel. A negative miss-rate gap (EOD) means the female, child or darker-skinned group is missed more often. Error propagation is measured on a subset of the data.</p>
     <div class="takeaway"><p><b>Takeaway:</b> Causal modeling can improve next-state prediction accuracy and adherence to environmental dynamics but does not guarantee reliable long-horizon planning.</p></div>
   </div>
 </section>
@@ -591,7 +596,7 @@ footer p + p { margin-top: 0.6rem; }
       <div>
         <p class="gain">14.7% &rarr; 0.7%<small>driving clips that move too little</small></p>
         <h3>Reading and steering activations</h3>
-    <p>Linear readers on the denoising network's activations, at step 9 of 25, already tell which driving videos will move too little (AUC 0.97). Pushing the activations along the frozen-video direction cuts such clips from 14.7% to 0.7% and objects frozen in place from 33.6% to 18.9%. The cost is that more objects dissolve: 27.8%, up from 20.4%.</p>
+    <p>Linear readers on the denoising network's activations, at step 9 of 25, already tell which driving videos will move too little (AUC 0.97). Pushing the activations along the frozen-video direction cuts such clips from 14.7% to 0.7% and objects frozen in place from 33.6% to 18.9%. The cost is that more objects dissolve (27.8%, up from 20.4%) and FVD rises from 285.4 to 381.6.</p>
       </div>
     </div>
     <div class="takeaway"><p><b>Takeaway:</b> Input denoising recovers most of the damage of encoder attacks without retraining. Failures can be read inside the model before generation ends, but steering away from freezing makes more objects dissolve.</p></div>
@@ -602,10 +607,9 @@ footer p + p { margin-top: 0.6rem; }
   <div class="wrap"><div class="col">
     <h2 class="sec" id="h-limitations">Limitations</h2>
     <ul class="plain">
-      <li>We audit one video world model per domain (Cosmos-H-Surgical, Vista and Cosmos3-Nano), so each finding describes that model, not every model in the domain.</li>
-      <li>Our analyses are limited by the data available. With 150 participants in the face study, only moderate gaps between groups are detectable: a null result means no large gap, not that the model is fair.</li>
-      <li>Children occupy smaller boxes in driving scenes, so part of the age gap may come from the detector and the scene rather than the world model.</li>
-      <li>Few settings allow a clean modular decomposition of the environment, which limited how far we could take mitigation. Causal world models and both mitigation strategies depend on how well the latent representation separates the environment's factors.</li>
+      <li>Our analyses are limited by the data available. With 150 participants, the face study can only detect gaps above a certain size, so a null result there means no large disparity, not fairness.</li>
+      <li>Children generally occupy smaller bounding boxes in driving scenes, so part of the age gap may come from the detector and the scene rather than the world model alone.</li>
+      <li>Few settings allow a straightforward modular decomposition of the environment, which limited how far we could take mitigation. Causal world models and both mitigation strategies remain limited by how well the latent representation disentangles the environment's factors.</li>
     </ul>
   </div></div>
 </section>
@@ -634,7 +638,7 @@ footer p + p { margin-top: 0.6rem; }
 <footer>
   <div class="wrap">
     <p>We gratefully acknowledge the computational resources provided by METU-ROMER, Center for Robotics and Artificial Intelligence, METU ImageLab as well as TUBITAK ULAKBIM Truba.</p>
-    <p>Frames in the figures come from SAR-RARP50, nuScenes, the Waymo Open Dataset, BDD100K, EWMBench, AI2-THOR and our GridWorld environment, and are shown for research purposes under their respective licences.</p>
+    <p>Frames in the figures come from SAR-RARP50, nuScenes, the Waymo Open Dataset, BDD100K, EWMBench, AI2-THOR and the GridWorld environment of Gkountouras et al., and are shown for research purposes under their respective licences.</p>
   </div>
 </footer>
 
